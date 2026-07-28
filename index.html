@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palak — AIML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- progress rule along the very top edge -->
+<div class="issue-progress" id="issueProgress"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <button class="toc-toggle" id="tocToggle" aria-label="Open table of contents" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <p class="eyebrow">The Working Notes — Vol. IV</p>
+    <h1 class="nameplate">Palak</h1>
+    <p class="masthead-meta">AIML Engineer <span class="dot">·</span> Machine Learning &amp; Applied AI <span class="dot">·</span> Class of 2028</p>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sticky table of contents -->
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <p class="toc-label">In this issue</p>
+    <ol class="toc-list">
+      <li><a href="#about" data-target="about"><span class="toc-text">Editor's Note</span><span class="toc-leader"></span><span class="toc-page">01</span></a></li>
+      <li><a href="#work" data-target="work"><span class="toc-text">Selected Work</span><span class="toc-leader"></span><span class="toc-page">02</span></a></li>
+      <li><a href="#specs" data-target="specs"><span class="toc-text">Specifications</span><span class="toc-leader"></span><span class="toc-page">05</span></a></li>
+      <li><a href="#index" data-target="index"><span class="toc-text">Career Index</span><span class="toc-leader"></span><span class="toc-page">06</span></a></li>
+      <li><a href="#colophon" data-target="colophon"><span class="toc-text">Colophon</span><span class="toc-leader"></span><span class="toc-page">07</span></a></li>
+    </ol>
+  </nav>
+
+  <main class="content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <h2 class="hero-headline">I build models that learn from&nbsp;data&nbsp;and&nbsp;actually&nbsp;ship.</h2>
+      <div class="hero-sub">
+        <p class="hero-dek">AIML engineering student exploring machine learning, data pipelines, and the occasional overfit model at 2am. Currently pursuing my B.Tech and building projects with Python, Java, and C++.</p>
+        <div class="hero-byline">
+          <p class="byline-label">By-line</p>
+          <p class="byline-name">Palak</p>
+          <p class="byline-loc">B.Tech, AIML <span class="dot">·</span> 2024 – 2028</p>
+          <div class="byline-links">
+            <a href="#" target="_blank" rel="noopener">GitHub</a>
+            <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:hello@palak.dev">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="article" id="about" data-toc="about">
+      <p class="section-kicker">01 — Editor's Note</p>
+      <h3 class="section-title">A note on how I work</h3>
+      <div class="article-body">
+        <p class="drop-cap">I'm an AIML engineering student, currently in my B.Tech program from 2024 to 2028. I got curious about machine learning after writing my first classifier for a college assignment, and that curiosity turned into a habit of picking apart datasets, reading research papers on the weekend, and building small models just to see if an idea works.</p>
+        <p>I care most about the unglamorous middle of a machine learning project: cleaning the data, choosing the right features, and making sure a model's results actually mean something before calling it done. I work comfortably across Java, Python, C++, and SQL, and lean on Python's data science stack — pandas and NumPy for wrangling data, Django and Flask for building the applications that put a model in front of real users.</p>
+        <blockquote class="pull-quote">"A model is only as good as the data pipeline that feeds it."</blockquote>
+        <p>Outside of coursework, I work on side projects to apply what I'm learning in class, contribute to a couple of small open-source data tools, and I'm always looking for internships and collaborations where I can learn from people further along the path.</p>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="article" id="work" data-toc="work">
+      <p class="section-kicker">02 — Feature</p>
+      <h3 class="section-title">Selected work</h3>
+
+      <article class="project">
+        <div class="project-figure">Fig. 02.1</div>
+        <div class="project-body">
+          <h4 class="project-title">CropSense — crop yield prediction model</h4>
+          <p class="project-dek">A regression model trained on soil, weather, and historical yield data to help predict crop output for small farms. Cleaned and engineered features from a 10-year dataset using pandas and NumPy.</p>
+          <ul class="tag-list">
+            <li>Python</li><li>Pandas</li><li>NumPy</li><li>SQL</li>
+          </ul>
+          <a class="project-link" href="#" target="_blank" rel="noopener">Read the write-up →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-figure">Fig. 02.2</div>
+        <div class="project-body">
+          <h4 class="project-title">MediSort — symptom-based triage web app</h4>
+          <p class="project-dek">A classification model wrapped in a Flask web app that suggests triage priority from user-reported symptoms. Built the backend API and a lightweight admin dashboard on Django for the campus health center prototype.</p>
+          <ul class="tag-list">
+            <li>Python</li><li>Flask</li><li>Django</li><li>SQL</li>
+          </ul>
+          <a class="project-link" href="#" target="_blank" rel="noopener">Read the write-up →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-figure">Fig. 02.3</div>
+        <div class="project-body">
+          <h4 class="project-title">PathFinder — maze-solving algorithm visualizer</h4>
+          <p class="project-dek">A C++ implementation of A*, Dijkstra, and BFS pathfinding algorithms with a Java-based GUI to visualize how each explores a grid. Built as a way to get comfortable reasoning about algorithmic complexity outside of coursework.</p>
+          <ul class="tag-list">
+            <li>C++</li><li>Java</li><li>Algorithms</li>
+          </ul>
+          <a class="project-link" href="#" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SPECS -->
+    <section class="article" id="specs" data-toc="specs">
+      <p class="section-kicker">05 — Reference</p>
+      <h3 class="section-title">Specifications</h3>
+      <div class="spec-sheet">
+        <div class="spec-row">
+          <span class="spec-key">Languages</span>
+          <span class="spec-val">Java, Python, C++, SQL</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Libraries</span>
+          <span class="spec-val">Pandas, NumPy, Django, Flask</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Machine Learning</span>
+          <span class="spec-val">Regression &amp; classification models, feature engineering, data cleaning</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Practices</span>
+          <span class="spec-val">Data-driven problem solving, algorithm design, version control</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Currently learning</span>
+          <span class="spec-val">Deep learning fundamentals and neural network architectures</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDEX / TIMELINE -->
+    <section class="article" id="index" data-toc="index">
+      <p class="section-kicker">06 — Chronology</p>
+      <h3 class="section-title">Career index</h3>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-date">2024 — 2028</span>
+          <span class="timeline-role">B.Tech, Artificial Intelligence &amp; Machine Learning</span>
+          <span class="timeline-detail">Coursework in data structures, algorithms, statistics, and applied machine learning. Currently in progress.</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-date">2025 — Present</span>
+          <span class="timeline-role">Self-directed ML projects</span>
+          <span class="timeline-detail">Building end-to-end projects — data cleaning, model training, and deployment with Flask and Django — to apply classroom concepts.</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-date">2024</span>
+          <span class="timeline-role">Started learning to code</span>
+          <span class="timeline-detail">Began with Java and C++ fundamentals before moving into Python and SQL for data work.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- COLOPHON -->
+    <footer class="colophon" id="colophon" data-toc="colophon">
+      <p class="section-kicker">07 — Colophon</p>
+      <h3 class="section-title">Get in touch</h3>
+      <p class="colophon-text">Open to AIML internships, research opportunities, and collaborations — always glad to talk shop over email.</p>
+      <div class="colophon-links">
+        <a href="mailto:hello@palak.dev">hello@palak.dev</a>
+        <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="colophon-fine">Set in Fraunces &amp; IBM Plex. Vol. IV — updated 2026.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
