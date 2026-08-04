@@ -1,70 +1,131 @@
-document.addEventListener('DOMContentLoaded', () => {
+const output = document.getElementById("output");
+const sessionUser = document.getElementById("sessionUser");
 
-  /* ---------- Scroll progress rule ---------- */
-  const progressBar = document.getElementById('issueProgress');
-  function updateProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    progressBar.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
+// Load stored data when page opens
+window.onload = function () {
+    displayData();
+};
 
-  /* ---------- Mobile TOC toggle ---------- */
-  const toc = document.getElementById('toc');
-  const tocToggle = document.getElementById('tocToggle');
-  const backdrop = document.createElement('div');
-  backdrop.className = 'toc-backdrop';
-  document.body.appendChild(backdrop);
-
-  function closeToc() {
-    toc.classList.remove('open');
-    backdrop.classList.remove('visible');
-    tocToggle.setAttribute('aria-expanded', 'false');
-  }
-  function openToc() {
-    toc.classList.add('open');
-    backdrop.classList.add('visible');
-    tocToggle.setAttribute('aria-expanded', 'true');
-  }
-  tocToggle.addEventListener('click', () => {
-    toc.classList.contains('open') ? closeToc() : openToc();
-  });
-  backdrop.addEventListener('click', closeToc);
-
-  toc.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeToc);
-  });
-
-  /* ---------- Active TOC highlighting via IntersectionObserver ---------- */
-  const sections = document.querySelectorAll('[data-toc]');
-  const tocLinks = document.querySelectorAll('.toc-list a');
-
-  const tocObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const id = entry.target.getAttribute('data-toc');
-      const link = document.querySelector(`.toc-list a[data-target="${id}"]`);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        tocLinks.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
-
-  sections.forEach(section => tocObserver.observe(section));
-
-  /* ---------- Scroll reveal for articles ---------- */
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll('.article, .colophon').forEach(el => revealObserver.observe(el));
-
+// Clear error message automatically
+document.getElementById("name").addEventListener("input", () => {
+    document.getElementById("nameError").innerHTML = "";
 });
+
+document.getElementById("email").addEventListener("input", () => {
+    document.getElementById("emailError").innerHTML = "";
+});
+
+document.getElementById("course").addEventListener("change", () => {
+    document.getElementById("courseError").innerHTML = "";
+});
+
+document.getElementById("feedback").addEventListener("input", () => {
+    document.getElementById("feedbackError").innerHTML = "";
+});
+
+function submitFeedback() {
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const course = document.getElementById("course").value;
+    const feedback = document.getElementById("feedback").value.trim();
+
+    let valid = true;
+
+    // Clear previous errors
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("courseError").innerHTML = "";
+    document.getElementById("feedbackError").innerHTML = "";
+
+    // Name Validation
+    if(name === ""){
+        document.getElementById("nameError").innerHTML = "Student Name is required.";
+        valid = false;
+    }
+
+    // Email Validation
+    if(email === ""){
+        document.getElementById("emailError").innerHTML = "Email is required.";
+        valid = false;
+    }
+    else{
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if(!emailPattern.test(email)){
+            document.getElementById("emailError").innerHTML = "Enter a valid email.";
+            valid = false;
+        }
+    }
+
+    // Course Validation
+    if(course === ""){
+        document.getElementById("courseError").innerHTML = "Please select a course.";
+        valid = false;
+    }
+
+    // Feedback Validation
+    if(feedback === ""){
+        document.getElementById("feedbackError").innerHTML = "Feedback cannot be empty.";
+        valid = false;
+    }
+
+    if(!valid) return;
+
+    // Store in Local Storage
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("studentEmail", email);
+    localStorage.setItem("studentCourse", course);
+    localStorage.setItem("studentFeedback", feedback);
+
+    // Store only name in Session Storage
+    sessionStorage.setItem("currentUser", name);
+
+    displayData();
+}
+
+function displayData(){
+
+    const name = localStorage.getItem("studentName");
+    const email = localStorage.getItem("studentEmail");
+    const course = localStorage.getItem("studentCourse");
+    const feedback = localStorage.getItem("studentFeedback");
+
+    const currentUser = sessionStorage.getItem("currentUser");
+
+    if(name){
+
+        output.innerHTML =
+        "<h3>Stored Feedback</h3>" +
+        "<b>Student Name:</b> " + name + "<br>" +
+        "<b>Email:</b> " + email + "<br>" +
+        "<b>Course:</b> " + course + "<br>" +
+        "<b>Feedback:</b> " + feedback;
+
+    }else{
+
+        output.innerHTML = "No feedback stored.";
+    }
+
+    if(currentUser){
+
+        sessionUser.innerHTML = "Current Session User: " + currentUser;
+
+    }else{
+
+        sessionUser.innerHTML = "";
+    }
+}
+
+function deleteData(){
+
+    localStorage.removeItem("studentName");
+    localStorage.removeItem("studentEmail");
+    localStorage.removeItem("studentCourse");
+    localStorage.removeItem("studentFeedback");
+
+    sessionStorage.removeItem("currentUser");
+
+    output.innerHTML = "No feedback stored.";
+    sessionUser.innerHTML = "";
+}
